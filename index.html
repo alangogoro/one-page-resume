@@ -207,7 +207,7 @@
       </div>
       <ul>
         <li>針對業務拜訪前整理資料費時的情境，把打字、語音與拍名片自動拆進結構化欄位，串接 Google 日曆列出今日拜訪對象，由 LLM 產生交流建議與前情提要（FastAPI、MongoDB、Azure OpenAI、Document Intelligence、Speech）</li>
-        <li>以 16 張真實名片、14 個語音案例與 12 段真人實錄比較模型與輸出格式：OCR 只錯 1 字，但 strict JSON schema 讓模型編造欄位（3/24，改 json_object 為 0/36），因此推翻原定做法</li>
+        <li>以 16 張真實名片、14 個語音案例與 12 段真人實錄比較模型與輸出格式：OCR 只錯 1 字；比較 strict JSON schema 與 json_object 後，選用欄位零誤生的 json_object（0/36 對 3/24）作為正式做法</li>
         <li>AI 抽取結果經確認畫面勾選才寫入；關係升溫改寫成可指認事件的二元判斷並附理由（20 案 19 案三次全對），AI 只提議、使用者決定；以 WebRTC 串接 gpt-realtime 做對話練習，每通限 5 分鐘、不保存內容</li>
         <li>金鑰以 secrets 注入、log 不記個人內容；832 項自動化測試與雲端冒煙通過，LLM 月費以實測 token 估算約 US$3–6</li>
       </ul>
